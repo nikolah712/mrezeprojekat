@@ -1,9 +1,13 @@
 ﻿using System;
+using System.Collections.Generic;
 
 namespace Common
 {
-    // Nikola. Zadatak 3: lista igrača i početni meč, šalje se posle prijave (Faza 2)
+    //podaci koje server šalje klijentima posle svake prijave
+    [Serializable]
     public class PocetniPodaci
     {
+        public List<Igrac> Igraci { get; set; }
+        public Mec Mec { get; set; }
     }
 }
