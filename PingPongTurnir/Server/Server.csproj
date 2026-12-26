@@ -44,10 +44,23 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="ServerProgram.cs" />
+    <Compile Include="PovezaniIgrac.cs" />
+    <Compile Include="PrijavaIgraca.cs" />
+    <Compile Include="Turnir.cs" />
+    <Compile Include="SimulacijaMeca.cs" />
+    <Compile Include="MecServer.cs" />
+    <Compile Include="RangLista.cs" />
+    <Compile Include="PokretanjeKlijenata.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Common\Common.csproj">
+      <Project>{0eaed93f-ea57-423c-a779-304390c97eb6}</Project>
+      <Name>Common</Name>
+    </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

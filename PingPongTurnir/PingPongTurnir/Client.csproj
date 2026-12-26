@@ -7,7 +7,7 @@
     <ProjectGuid>{B57A13AF-B72A-4A49-B997-DF1783A3EAE9}</ProjectGuid>
     <OutputType>Exe</OutputType>
     <RootNamespace>Client</RootNamespace>
-    <AssemblyName>PingPongTurnir</AssemblyName>
+    <AssemblyName>Client</AssemblyName>
     <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
@@ -44,10 +44,19 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="ClientProgram.cs" />
+    <Compile Include="PrijavaKlijenta.cs" />
+    <Compile Include="IgraKlijent.cs" />
+    <Compile Include="EkraniKlijenta.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Common\Common.csproj">
+      <Project>{0eaed93f-ea57-423c-a779-304390c97eb6}</Project>
+      <Name>Common</Name>
+    </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
