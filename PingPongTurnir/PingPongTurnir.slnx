@@ -1,5 +1,5 @@
 <Solution>
-  <Project Path="Common/Common.csproj" />
-  <Project Path="PingPongTurnir/Client.csproj" />
-  <Project Path="Server/Server.csproj" />
+  <Project Path="Common/Common.csproj" Id="0eaed93f-ea57-423c-a779-304390c97eb6" />
+  <Project Path="PingPongTurnir/Client.csproj" Id="b57a13af-b72a-4a49-b997-df1783a3eae9" />
+  <Project Path="Server/Server.csproj" Id="e7235e72-d5dd-448e-a67a-819b24945938" />
 </Solution>
