@@ -50,7 +50,22 @@ namespace Client
                         Console.WriteLine("Server je zatvorio vezu.");
                         return;
                     }
-                    ObradiPoruku(poruka);
+                    if (poruka.Tip == TipPoruke.PocetakMeca)
+                    {
+                        if (!new IgraKlijent(clientSocket, (ObavestenjeOMecu)poruka.Sadrzaj).Igraj())
+                        {
+                            Console.WriteLine("Server je zatvorio vezu.");
+                            return;
+                        }
+                    }
+                    else
+                    {
+                        ObradiPoruku(poruka);
+                    }
+                }
+                else
+                {
+                    Thread.Sleep(10);       // bez pauze petlja zauzima celo jezgro procesora
                 }
             }
         }

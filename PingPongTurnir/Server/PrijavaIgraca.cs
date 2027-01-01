@@ -29,6 +29,7 @@ namespace Server
                 serverSocket.Blocking = false;
 
                 Console.WriteLine("Server čeka igrače na TCP portu {0}.", Konstante.TCP_PORT);
+                Console.WriteLine("Taster T pokreće trening (dovoljan je jedan igrač).");
                 Console.WriteLine("Taster S pokreće turnir (najmanje {0} igrača).", NAJMANJE_IGRACA);
 
                 while (!PokretanjeZatrazeno())
@@ -135,7 +136,7 @@ namespace Server
                 Sadrzaj = new PocetniPodaci
                 {
                     Igraci = prijavljeni.Select(k => k.Igrac).ToList(),
-                    Mec = PocetniMec()
+                    Mec = SimulacijaMeca.PocetnoStanje()
                 }
             };
 
@@ -146,24 +147,14 @@ namespace Server
             }
         }
 
-        private static Mec PocetniMec()
-        {
-            int sredinaReketa = (Konstante.VISINA - Konstante.VISINA_REKETA) / 2;
-            return new Mec
-            {
-                LopticaX = Konstante.SIRINA / 2,
-                LopticaY = Konstante.VISINA / 2,
-                Reket1Y = sredinaReketa,
-                Reket2Y = sredinaReketa,
-                Status = StatusIgre.CekaSe
-            };
-        }
-
         private bool PokretanjeZatrazeno()
         {
             while (Console.KeyAvailable)
             {
-                if (Console.ReadKey(true).Key != ConsoleKey.S)
+                ConsoleKey taster = Console.ReadKey(true).Key;
+                if (taster == ConsoleKey.T)
+                    PokreniTrening();
+                if (taster != ConsoleKey.S)
                     continue;
 
                 int prijavljeno = klijenti.Count(k => k.Igrac != null);
@@ -173,6 +164,27 @@ namespace Server
                 Console.WriteLine("Potrebno je najmanje {0} igrača, prijavljeno: {1}.", NAJMANJE_IGRACA, prijavljeno);
             }
             return false;
+        }
+
+        // Prvi prijavljeni igrač igra protiv zida, a posle toga se prijava nastavlja
+        private void PokreniTrening()
+        {
+            PovezaniIgrac igrac = klijenti.Find(k => k.Igrac != null);
+            if (igrac == null)
+            {
+                Console.WriteLine("Za trening je potreban bar jedan prijavljen igrač.");
+                return;
+            }
+
+            try
+            {
+                new Turnir(Konstante.POENA_ZA_POBEDU).OdigrajMec(igrac, null, 1, 1);
+            }
+            catch (SocketException e)
+            {
+                Console.WriteLine("Trening nije uspeo: {0}", e.SocketErrorCode);
+            }
+            Console.WriteLine("Prijava se nastavlja (T = trening, S = turnir).");
         }
 
         private void Ukloni(PovezaniIgrac klijent)
